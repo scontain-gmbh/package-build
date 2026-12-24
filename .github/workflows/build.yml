@@ -38,6 +38,10 @@ jobs:
       skip_release: ${{ steps.tag.outputs.skip_release }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The package's own source checks read earlier commits
+          # (package-linux validate-scone-patches: review source commit).
+          fetch-depth: 0
       - name: resolve container digest
         run: |
           if [ ! -e .container ]; then
